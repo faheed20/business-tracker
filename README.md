@@ -1,20 +1,36 @@
 # Business Tracker
 
-Business Tracker is a mobile-first project for small businesses to manage day-to-day operations in one place.
+A mobile-friendly website for small businesses to track **customers, stock, billing and employees** — custom-designed for each business.
+
+Built by [Faheed Baba Shaik](https://github.com/faheed20) · Hyderabad, India
 
 ## Features
 
-- **Customers** — keep customer details and history organised
-- **Stock** — track products and stock levels
-- **Billing** — create and manage bills
-- **Employees** — manage employee records
-- **Mobile** — designed for use on mobile devices
-- **WhatsApp billing** — share bills with customers through WhatsApp
+- **Dashboard** — today's sales, pending payments, low-stock alerts, staff present, follow-ups
+- **Customers** — add/search, balance due (udhaar), follow-up date, one-tap Call & WhatsApp reminder
+- **Stock** — quantity +/−, price, low-stock alerts
+- **Billing** — create bills from stock or custom items, paid / part-paid / pending, stock auto-deducts, send bill on WhatsApp
+- **Employees** — daily attendance, salary, advance, payable amount
+- **Settings** — business name, tagline and brand colour, so every client's version looks custom-designed
+- Works on **Android, iPhone, tablet and computer** — no installation
+- Data stored in the browser (`localStorage`); demo shop data included
 
-## Purpose
+## Run it
 
-The aim is to make everyday business tracking simpler for small business owners, without needing complex software.
+Open `index.html` in any browser. No build step, no dependencies — vanilla HTML/CSS/JavaScript.
 
-## Status
+```bash
+# or serve locally
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
 
-Project in development.
+## Tech
+
+- HTML5, CSS3 (responsive, mobile-first), Vanilla JavaScript
+- `localStorage` persistence
+
+## Custom version for your business
+
+Want this customised with your shop name, colours and items?
+Contact: shaikfaheedbaba@gmail.com · [LinkedIn](https://www.linkedin.com/in/shaikfaheedbaba20104/)

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a44">
+<title>Business Tracker — Customers, Stock, Billing & Employees</title>
+<meta name="description" content="Mobile-friendly business tracker for small businesses: customers, stock, billing with WhatsApp sharing, and employees.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1 id="bizName">Business Tracker</h1>
+    <p id="bizTagline">Customers · Stock · Billing · Employees</p>
+  </div>
+  <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
+</header>
+
+<main>
+  <!-- Dashboard -->
+  <section class="view active" id="view-dashboard">
+    <div class="stats">
+      <div class="stat"><span>Today's sales</span><strong id="statSales">₹0</strong></div>
+      <div class="stat"><span>Pending payments</span><strong id="statPending">₹0</strong></div>
+      <div class="stat"><span>Low stock items</span><strong id="statLow">0</strong></div>
+      <div class="stat"><span>Staff present</span><strong id="statStaff">0/0</strong></div>
+    </div>
+    <h2>Recent bills</h2>
+    <div id="recentBills" class="list"></div>
+    <h2>Needs attention</h2>
+    <div id="attention" class="list"></div>
+  </section>
+
+  <!-- Customers -->
+  <section class="view" id="view-customers">
+    <div class="toolbar">
+      <input type="search" id="customerSearch" placeholder="Search name or phone…" aria-label="Search customers">
+      <button class="btn primary" data-add="customer">+ Add</button>
+    </div>
+    <div id="customerList" class="list"></div>
+  </section>
+
+  <!-- Stock -->
+  <section class="view" id="view-stock">
+    <div class="toolbar">
+      <input type="search" id="stockSearch" placeholder="Search items…" aria-label="Search stock">
+      <button class="btn primary" data-add="product">+ Add</button>
+    </div>
+    <div id="stockList" class="list"></div>
+  </section>
+
+  <!-- Billing -->
+  <section class="view" id="view-billing">
+    <div class="toolbar">
+      <input type="search" id="billSearch" placeholder="Search bills…" aria-label="Search bills">
+      <button class="btn primary" id="newBillBtn">+ New bill</button>
+    </div>
+    <div id="billList" class="list"></div>
+  </section>
+
+  <!-- Employees -->
+  <section class="view" id="view-employees">
+    <div class="toolbar">
+      <span class="toolbar-label" id="attendanceDate"></span>
+      <button class="btn primary" data-add="employee">+ Add</button>
+    </div>
+    <div id="employeeList" class="list"></div>
+  </section>
+
+  <!-- Settings -->
+  <section class="view" id="view-settings">
+    <h2>Settings</h2>
+    <form id="settingsForm" class="form">
+      <label>Business name<input name="name" required></label>
+      <label>Tagline<input name="tagline"></label>
+      <label>Brand colour<input type="color" name="color"></label>
+      <button class="btn primary" type="submit">Save settings</button>
+    </form>
+    <div class="danger-zone">
+      <button class="btn" id="resetDemo">Reset demo data</button>
+      <button class="btn danger" id="clearAll">Clear all data</button>
+    </div>
+    <p class="muted">Data is stored only in this browser (localStorage). Custom versions can be designed for your business.</p>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <button data-view="dashboard" class="active">🏠<span>Home</span></button>
+  <button data-view="customers">👥<span>Customers</span></button>
+  <button data-view="stock">📦<span>Stock</span></button>
+  <button data-view="billing">🧾<span>Billing</span></button>
+  <button data-view="employees">🧑‍💼<span>Staff</span></button>
+</nav>
+
+<!-- Generic add/edit dialog -->
+<dialog id="editDialog">
+  <form method="dialog" id="editForm" class="form">
+    <h3 id="editTitle">Add</h3>
+    <div id="editFields"></div>
+    <div class="dialog-actions">
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" id="editSave" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- New bill dialog -->
+<dialog id="billDialog">
+  <form method="dialog" id="billForm" class="form">
+    <h3>New bill</h3>
+    <label>Customer
+      <select name="customerId" id="billCustomer"></select>
+    </label>
+    <label>Walk-in name (optional)<input name="walkIn" placeholder="e.g. Walk-in customer"></label>
+    <div id="billItems"></div>
+    <button class="btn" type="button" id="addBillItem">+ Add item</button>
+    <label>Amount paid (₹)<input name="paid" type="number" min="0" step="1" value="0"></label>
+    <p class="bill-total">Total: <strong id="billTotal">₹0</strong></p>
+    <div class="dialog-actions">
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" value="save">Create bill</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
